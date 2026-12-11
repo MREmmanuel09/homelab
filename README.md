@@ -14,6 +14,8 @@ workflows behind it.
   — postmortem: same SSID on two routers → silent roaming → isolated server.
 - [CI-CD.md](docs/CI-CD.md) · [español](docs/CI-CD.es.md) — CI, gated deploys,
   backup/restore and the sanitized public-snapshot pipeline.
+- [OPERATIONS.md](docs/OPERATIONS.md) · [español](docs/OPERATIONS.es.md) —
+  hardening, backups, secret rotation, monitoring and the maintenance checklist.
 
 ## Conventions
 

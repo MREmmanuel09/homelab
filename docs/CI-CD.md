@@ -48,6 +48,15 @@ joins the tailnet as `tag:ci`, and opens SSH to the homelab. The server has
 **no public SSH port**; the tailnet ACL only allows `tag:ci → tag:homelab` on
 `tcp:22`. When the job ends the runner disappears.
 
+On the server, the working clone can pull from a **local bare mirror** instead
+of GitHub directly. The mirror is updated from the canonical repo with a
+read-only deploy key (`git fetch origin main:main`), so production deploys do
+not depend on GitHub availability:
+
+```
+GitHub (canonical) ──read-only deploy key──► bare mirror ──► working clone ──► deploy.sh
+```
+
 ## 3. `deploy.sh` anatomy
 
 `scripts/deploy.sh <sha>` is fail-safe by design:

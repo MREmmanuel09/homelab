@@ -48,6 +48,15 @@ une a la tailnet como `tag:ci` y abre SSH al homelab. El servidor **no expone
 SSH público**; la ACL de la tailnet sólo permite `tag:ci → tag:homelab` en
 `tcp:22`. Al terminar el job, el runner desaparece.
 
+En el server, el clon de trabajo puede hacer pull desde un **espejo bare local**
+en vez de GitHub directo. El espejo se actualiza desde el repo canónico con una
+deploy key de sólo lectura (`git fetch origin main:main`), así el deploy de
+producción no depende de la disponibilidad de GitHub:
+
+```
+GitHub (canónico) ──deploy key read-only──► espejo bare ──► clon de trabajo ──► deploy.sh
+```
+
 ## 3. Anatomía de `deploy.sh`
 
 `scripts/deploy.sh <sha>` está pensado para fallar seguro:

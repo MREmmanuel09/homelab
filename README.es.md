@@ -14,6 +14,9 @@ publicación detrás.
   — postmortem: mismo SSID en dos routers → roaming silencioso → server aislado.
 - [CI-CD.es.md](docs/CI-CD.es.md) · [English](docs/CI-CD.md) — CI, deploys con
   aprobación, backup/restore y el pipeline de snapshot público saneado.
+- [OPERATIONS.es.md](docs/OPERATIONS.es.md) · [English](docs/OPERATIONS.md) —
+  endurecimiento, backups, rotación de secretos, monitoreo y checklist de
+  mantenimiento.
 
 ## Convenciones
 
